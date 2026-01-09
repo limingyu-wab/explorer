@@ -36,8 +36,8 @@ angular.module('ethExplorer')
                     $scope.nonce = result.nonce;
                     $scope.to = result.to;
                     $scope.transactionIndex = result.transactionIndex;
-                    $scope.ethValue = result.value.c[0] / 10000; 
-                    $scope.txprice = (result.gas * result.gasPrice)/1000000000000000000 + " ETH";
+		$scope.ethValue = web3.fromWei(result.value, 'ether'); // 标准化换算
+		$scope.txprice = web3.fromWei(result.gas * result.gasPrice, 'ether') + " ETH";
                     if($scope.blockNumber!==undefined){
                         $scope.conf = number - $scope.blockNumber;
                         if($scope.conf===0){
